@@ -1,13 +1,13 @@
 # Portfólio — Luis Varella
 
-[![Site](https://img.shields.io/badge/site-lgfvarella.github.io%2Fportifolio-00ADB5?style=flat-square)](https://lgfvarella.github.io/portifolio/)
+[![Site](https://img.shields.io/badge/site-lgfvarella.github.io-00ADB5?style=flat-square)](https://lgfvarella.github.io/)
 ![Angular](https://img.shields.io/badge/Angular-22-DD0031?style=flat-square&logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-blue?style=flat-square)](LICENSE)
 
 Meu portfólio pessoal como engenheiro de software: uma página única que reúne quem eu sou, minhas habilidades, projetos em destaque, formação e formas de contato.
 
-**🔗 https://lgfvarella.github.io/portifolio/**
+**🔗 https://lgfvarella.github.io/**
 
 ![Versão desktop no tema escuro](screenshots/desktop-escuro.png)
 
@@ -41,8 +41,8 @@ Pré-requisitos: **Node.js 22.22+, 24.15+ ou 26+** e npm.
 
 ```bash
 # clonar o repositório
-git clone https://github.com/lgfvarella/portifolio.git
-cd portifolio
+git clone https://github.com/lgfvarella/lgfvarella.github.io.git
+cd lgfvarella.github.io
 
 # instalar as dependências
 npm install
@@ -82,10 +82,10 @@ src/
 
 ## Deploy
 
-O GitHub Pages publica a pasta `docs/` da branch `main`. Para publicar uma nova versão:
+O GitHub Pages publica a pasta `docs/` da branch `main` na raiz de https://lgfvarella.github.io/ (o repositório se chama `lgfvarella.github.io`). O endereço antigo `/portifolio/` redireciona para a raiz. Para publicar uma nova versão:
 
 ```bash
-npm run deploy   # gera o build de produção em docs/ com base-href /portifolio/
+npm run deploy   # gera o build de produção em docs/
 git add -A
 git commit -m "Atualiza portfólio"
 git push

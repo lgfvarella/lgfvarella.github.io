@@ -26,7 +26,12 @@
               "src/favicon.svg",
               "src/favicon-32.png",
               "src/apple-touch-icon.png",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "index.html",
+                "input": "src/redirects/portifolio",
+                "output": "portifolio"
+              }
             ],
             "styles": [
               "node_modules/bootstrap-icons/font/bootstrap-icons.min.css",
@@ -62,7 +67,7 @@
                 "base": "docs",
                 "browser": ""
               },
-              "baseHref": "/portifolio/"
+              "baseHref": "/"
             }
           },
           "defaultConfiguration": "production"

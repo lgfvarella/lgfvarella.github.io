@@ -30,7 +30,7 @@ export class GithubService {
 
   /** Repositórios públicos (sem forks), excluindo os nomes informados. Falha silenciosa → lista vazia. */
   otherRepos(exclude: string[]): Observable<RepoSummary[]> {
-    const skip = new Set([...exclude, GITHUB_USER, 'portifolio'].map((n) => n.toLowerCase()));
+    const skip = new Set([...exclude, GITHUB_USER, `${GITHUB_USER}.github.io`, 'portifolio'].map((n) => n.toLowerCase()));
     return this.http.get<GithubRepo[]>(this.api).pipe(
       map((repos) =>
         repos
