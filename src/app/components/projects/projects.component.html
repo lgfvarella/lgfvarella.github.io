@@ -1,0 +1,38 @@
+<section id="projetos" class="section" aria-labelledby="projetos-title">
+  <h2 id="projetos-title" class="section-title">Projetos</h2>
+
+  <ul class="featured">
+    @for (p of featured; track p) {
+      <li>
+        <app-project-card [project]="p"></app-project-card>
+      </li>
+    }
+  </ul>
+
+  @if (others$ | async; as others) {
+    @if (others.length) {
+      <div class="others">
+        <h3 class="others-title">Outros repositórios</h3>
+        <ul class="others-list">
+          @for (r of others; track r) {
+            <li>
+              <a class="other" [href]="r.url" target="_blank" rel="noopener">
+                <span class="other-name">{{ r.name }} <i class="bi bi-arrow-up-right"></i></span>
+                @if (r.description) {
+                  <span class="other-desc">{{ r.description }}</span>
+                }
+                @if (r.language) {
+                  <span class="other-lang">{{ r.language }}</span>
+                }
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    }
+  }
+
+  <a class="link-arrow" [href]="githubUrl" target="_blank" rel="noopener">
+    Ver todos no GitHub <i class="bi bi-arrow-right"></i>
+  </a>
+</section>

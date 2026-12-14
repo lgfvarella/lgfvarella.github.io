@@ -1,40 +1,232 @@
-/* You can add global styles to this file, and also import other style files */
-/* @import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:ital@1&display=swap'); */
-
-@import url('https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,500;0,600;0,700;1,200&display=swap');
-
-:root {
-  --cor-hover: #393E46;
-  --cor-hover-light: #393E46;
-  --cor-primaria: #1b1a1a;
-  --cor-primaria-light: #27374D;
-  --cor-secundaria: #EEEEEE;
-  --cor-secundaria-light: #BDBDBD;
-  --cor-terciaria: #00ADB5;
-  --cor-terciaria-light: #00ADB5;
-  --font-primaria: 'Mulish', sans-serif;
-  --font-secundaria: 'Montserrat', sans-serif;
-  --trasparent-primary: #00ADB5e0;
-  --box-shadow: 0 0 5px #c0b4b4;
+/* ---------- Tokens de tema ---------- */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --surface: #131922;
+  --border: #232b36;
+  --text-strong: #e8edf2;
+  --text: #c3ccd6;
+  --text-muted: #9aa6b2;
+  --text-subtle: #6e7b88;
+  --accent: #2ec5cd;
+  --accent-soft: rgba(0, 173, 181, 0.1);
+  --accent-border: rgba(46, 197, 205, 0.45);
+  --on-accent: #06272a;
+  --spotlight: rgba(0, 173, 181, 0.07);
+  --shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.6);
 }
 
-* {
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --border: #e2e6eb;
+  --text-strong: #0f172a;
+  --text: #334155;
+  --text-muted: #4f5d6d;
+  --text-subtle: #6b7685;
+  --accent: #007f86;
+  --accent-soft: rgba(0, 173, 181, 0.08);
+  --accent-border: rgba(0, 127, 134, 0.4);
+  --on-accent: #ffffff;
+  --spotlight: rgba(0, 173, 181, 0.06);
+  --shadow: 0 12px 32px -18px rgba(15, 23, 42, 0.25);
+}
+
+:root {
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --radius: 14px;
+  --radius-sm: 8px;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-body {
-  box-sizing: border-box;
-  max-width: 100%;
-  background-color: var(--cor-primaria);
-  color: var(--cor-terciaria);
-  font-family: var(--font-primaria);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: 2.2;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
 }
 
-.light{
-  background-color: var(--cor-primaria-light);
-  /* color: var(--cor-primaria) */
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Texto corrido justificado; a hifenização evita espaços grandes entre palavras */
+p,
+.other-desc {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Seções ---------- */
+.section {
+  padding: 3rem 0;
+}
+
+.section-title {
+  margin-bottom: 1.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+/* No mobile o título fica grudado no topo enquanto a seção rola */
+@media (max-width: 1023px) {
+  .section-title {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+    padding: 1rem 1.5rem;
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    backdrop-filter: blur(8px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 0 0 6rem;
+  }
+  .section-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Componentes reutilizáveis ---------- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.chip {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+.btn-ghost {
+  border-color: var(--border);
+  color: var(--text-strong);
+}
+.btn-ghost:hover {
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.icon-btn:hover {
+  color: var(--text-strong);
+  background: var(--accent-soft);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+}
+.link-arrow .bi {
+  transition: transform 0.15s ease;
+}
+.link-arrow:hover .bi {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
 }

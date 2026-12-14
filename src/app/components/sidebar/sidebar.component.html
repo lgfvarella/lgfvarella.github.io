@@ -1,0 +1,53 @@
+<header class="sidebar">
+  <div>
+    <h1 class="name">{{ profile.name }}</h1>
+    <p class="role">{{ profile.role }}</p>
+    <p class="tagline">{{ profile.tagline }}</p>
+
+    <nav class="nav" aria-label="Seções da página">
+      <ul>
+        @for (s of sections; track s; let i = $index) {
+          <li>
+            <a
+              [href]="'#' + s.id"
+              (click)="scrollTo($event, s.id)"
+              [class.active]="active === s.id"
+              [attr.aria-current]="active === s.id ? 'true' : null"
+              >
+              <span class="nav-index">0{{ i + 1 }}</span>
+              <span class="nav-line"></span>
+              <span class="nav-text">{{ s.label }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+    </nav>
+  </div>
+
+  <div class="actions">
+    <a class="btn btn-primary" [href]="profile.resume" target="_blank" rel="noopener">
+      <i class="bi bi-file-earmark-arrow-down"></i> Currículo
+    </a>
+
+    <ul class="socials">
+      @for (s of socials; track s) {
+        <li>
+          <a class="icon-btn" [href]="s.url" target="_blank" rel="noopener" [attr.aria-label]="s.label" [title]="s.label">
+            <i class="bi" [ngClass]="s.icon"></i>
+          </a>
+        </li>
+      }
+      <li>
+        <button
+          type="button"
+          class="icon-btn"
+          (click)="theme.toggle()"
+          [attr.aria-label]="theme.theme === 'dark' ? 'Ativar tema claro' : 'Ativar tema escuro'"
+          [title]="theme.theme === 'dark' ? 'Tema claro' : 'Tema escuro'"
+          >
+          <i class="bi" [ngClass]="theme.theme === 'dark' ? 'bi-sun' : 'bi-moon-stars'"></i>
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>

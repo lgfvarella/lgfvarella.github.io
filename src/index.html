@@ -1,11 +1,64 @@
 <!doctype html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>Luís Varella</title>
+  <title>Luis Varella · Engenheiro de Software</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="shortcut icon" href="pacMan.png" type="image/x-icon">
+  <meta name="description" content="Portfólio de Luis Varella (Luis Gusstavo Fé Varella), engenheiro de software com foco em Angular, Spring Boot e Android nativo com Kotlin.">
+  <meta name="author" content="Luis Gusstavo Fé Varella">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Luis Varella · Engenheiro de Software">
+  <meta property="og:description" content="Software de ponta a ponta: APIs com Spring Boot, interfaces em Angular e apps Android nativos com Kotlin.">
+  <meta property="og:url" content="https://lgfvarella.github.io/portifolio/">
+  <meta property="og:image" content="https://github.com/lgfvarella.png">
+  <meta name="theme-color" content="#0d1117">
+
+  <!-- Dados para buscadores: nome completo + variações comuns de grafia -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Luis Gusstavo Fé Varella",
+      "alternateName": [
+        "Luis Varella",
+        "Luís Varella",
+        "Luis Gustavo Varella",
+        "Luis Gustavo Fé Varella",
+        "Luís Gustavo Fé Varella",
+        "Luís Gusstavo Fé Varella"
+      ],
+      "jobTitle": "Engenheiro de Software",
+      "url": "https://lgfvarella.github.io/portifolio/",
+      "image": "https://github.com/lgfvarella.png",
+      "sameAs": [
+        "https://github.com/lgfvarella",
+        "https://www.linkedin.com/in/lgvarelladevs/"
+      ],
+      "knowsAbout": ["Angular", "Spring Boot", "Java", "TypeScript", "Kotlin", "Android"]
+    }
+  </script>
+
+  <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Aplica o tema salvo antes da renderização, evitando o "flash" de tema errado -->
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 </head>
 <body>
   <app-root></app-root>

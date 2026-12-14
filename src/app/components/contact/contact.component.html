@@ -1,0 +1,21 @@
+<section id="contato" class="section" aria-labelledby="contato-title">
+  <h2 id="contato-title" class="section-title">Contato</h2>
+
+  <div class="contact">
+    <p class="headline">Vamos conversar?</p>
+    <p class="text">
+      Estou aberto a oportunidades, projetos e trocas sobre desenvolvimento. Fale comigo pelo
+      WhatsApp, por e-mail ou pelo LinkedIn.
+    </p>
+    <div class="cta">
+      <a class="btn btn-primary" [href]="'mailto:' + email"><i class="bi bi-envelope"></i> E-mail</a>
+      <a class="btn btn-ghost" [href]="whatsapp" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp"></i> WhatsApp
+      </a>
+      <a class="btn btn-ghost" [href]="linkedin" target="_blank" rel="noopener">
+        <i class="bi bi-linkedin"></i> LinkedIn
+      </a>
+    </div>
+    <p class="address">{{ email }}</p>
+  </div>
+</section>

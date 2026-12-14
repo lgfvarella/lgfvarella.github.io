@@ -1,11 +1,68 @@
-main{
-  padding-top: 10rem;
-  padding-bottom: 10rem;
+:host {
+  display: block;
+  --spot-x: -1000px;
+  --spot-y: -1000px;
 }
 
-.ligth{
-  background-color: var(--cor-primaria-light);
-  color:var(--cor-secundaria);
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(600px circle at var(--spot-x) var(--spot-y), var(--spotlight), transparent 80%);
 }
 
+.layout {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
 
+main {
+  padding-bottom: 4rem;
+}
+
+.footer {
+  margin-top: 4rem;
+  font-size: 0.875rem;
+  color: var(--text-subtle);
+}
+.footer p {
+  text-align: left;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 4rem;
+    padding: 0 3rem;
+  }
+  main {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .spotlight {
+    display: none;
+  }
+}

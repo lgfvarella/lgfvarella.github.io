@@ -1,0 +1,47 @@
+.contact {
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--accent-soft), transparent 60%), var(--surface);
+}
+
+.headline {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-strong);
+}
+
+.text {
+  margin-top: 0.75rem;
+  max-width: 32rem;
+  color: var(--text-muted);
+}
+
+.address {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--text-subtle);
+  text-align: left;
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+/* No celular: botões empilhados em largura total */
+@media (max-width: 479px) {
+  .contact {
+    padding: 1.5rem;
+  }
+  .cta {
+    flex-direction: column;
+  }
+  .cta .btn {
+    justify-content: center;
+  }
+}

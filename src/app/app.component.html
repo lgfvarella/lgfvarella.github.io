@@ -1,6 +1,18 @@
-<app-header (ehLight)="receiveEvent($event)"></app-header>
-<main [ngClass]="{'ligth': ehLigth}">
-  <router-outlet></router-outlet>
-</main>
-<app-footer [ehLight]="ehLigth"></app-footer>
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<div class="spotlight" aria-hidden="true"></div>
 
+<div class="layout">
+  <app-sidebar [active]="activeSection"></app-sidebar>
+
+  <main id="conteudo">
+    <app-about></app-about>
+    <app-skills></app-skills>
+    <app-projects></app-projects>
+    <app-education></app-education>
+    <app-contact></app-contact>
+
+    <footer class="footer">
+      <p>© {{ year }} {{ profile.fullName }}. Feito com Angular e publicado no GitHub Pages.</p>
+    </footer>
+  </main>
+</div>

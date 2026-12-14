@@ -1,0 +1,20 @@
+<section id="formacao" class="section" aria-labelledby="formacao-title">
+  <h2 id="formacao-title" class="section-title">Formação</h2>
+
+  <ol class="timeline">
+    @for (e of education; track e) {
+      <li class="item">
+        <span class="period">{{ e.period }}</span>
+        <div>
+          <h3 class="title">{{ e.title }}</h3>
+          <p class="subtitle">{{ e.subtitle }}</p>
+          @if (e.link) {
+            <a class="link-arrow" [href]="e.link.url" target="_blank" rel="noopener">
+              {{ e.link.label }} <i class="bi bi-arrow-right"></i>
+            </a>
+          }
+        </div>
+      </li>
+    }
+  </ol>
+</section>

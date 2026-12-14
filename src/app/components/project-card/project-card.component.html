@@ -1,0 +1,38 @@
+<article class="card">
+  <div class="thumb">
+    @if (project.image && !imageFailed) {
+      <img
+        [src]="project.image"
+        [alt]="'Captura de tela do projeto ' + project.title"
+        loading="lazy"
+        (error)="imageFailed = true"
+        />
+    } @else {
+      <span class="thumb-fallback" aria-hidden="true">{{ project.title.charAt(0) }}</span>
+    }
+  </div>
+
+  <div class="body">
+    <h3 class="title">
+      <a class="stretched" [href]="mainUrl" target="_blank" rel="noopener">
+        {{ project.title }} <i class="bi bi-arrow-up-right"></i>
+      </a>
+    </h3>
+    <p class="desc">{{ project.description }}</p>
+
+    <ul class="chips">
+      @for (t of project.tags; track t) {
+        <li class="chip">{{ t }}</li>
+      }
+    </ul>
+
+    <div class="links">
+      <a [href]="repoUrl" target="_blank" rel="noopener"><i class="bi bi-github"></i> Código</a>
+      @if (project.demo) {
+        <a [href]="project.demo" target="_blank" rel="noopener">
+          <i class="bi bi-box-arrow-up-right"></i> Ver online
+        </a>
+      }
+    </div>
+  </div>
+</article>

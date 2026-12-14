@@ -1,0 +1,96 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  padding: 4rem 0 3rem;
+}
+
+.name {
+  font-size: clamp(2.5rem, 6vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text-strong);
+}
+
+.role {
+  margin-top: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-strong);
+}
+
+.tagline {
+  margin-top: 1rem;
+  max-width: 22rem;
+  color: var(--text-muted);
+}
+
+/* Navegação: só aparece no desktop, onde a coluna fica fixa */
+.nav {
+  display: none;
+}
+.nav ul {
+  list-style: none;
+  margin-top: 4rem;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+}
+.nav-index {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.nav-line {
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.2s ease;
+}
+.nav a:hover,
+.nav a.active {
+  color: var(--text-strong);
+}
+.nav a:hover .nav-line,
+.nav a.active .nav-line {
+  width: 4rem;
+}
+.nav a.active .nav-index {
+  color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.socials {
+  display: flex;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+@media (min-width: 1024px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    justify-content: space-between;
+    padding: 6rem 0;
+  }
+  .nav {
+    display: block;
+  }
+}
